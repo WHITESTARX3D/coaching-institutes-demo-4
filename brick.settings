@@ -1,0 +1,3 @@
+{
+  "run": "cd \"/home/bengali-cultural-educational-website\" && quarks run"
+}

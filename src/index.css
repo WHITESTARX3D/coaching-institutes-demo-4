@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff5e6;
+  --color-ivory: #faf7f0;
+  --color-vermilion: #b83232;
+  --color-vermilion-deep: #8e2323;
+  --color-terracotta: #9d4936;
+  --color-terracotta-deep: #7a3627;
+  --color-forest: #244b3a;
+  --color-forest-deep: #163024;
+  --color-gold: #8a6224;
+  --color-gold-soft: #e2c48f;
+  --color-ink: #6b5b4e;
+  --color-inkdeep: #2e2620;
+
+  --font-bengali: "Noto Serif Bengali", "Hind Siliguri", "Segoe UI", serif;
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-bengali);
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+
+  ::selection {
+    background: var(--color-vermilion);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .font-bengali {
+    font-family: var(--font-bengali);
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-ui {
+    font-family: var(--font-ui);
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .vertical-rl {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  /* .paper — texture image is applied inline in JSX so the path stays relative */
+  .paper {
+    background-size: 420px;
+    background-repeat: repeat;
+  }
+  .halftone {
+    background-image: radial-gradient(var(--color-terracotta) 0.6px, transparent 0.7px);
+    background-size: 9px 9px;
+  }
+  .balance {
+    text-wrap: balance;
+  }
+}
+
+/* ── entrance ink-settle ───────────────────────────── */
+@keyframes sp-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(3deg);
+  }
+}
+.float-slow {
+  animation: sp-float 9s ease-in-out infinite;
+}
+.float-slower {
+  animation: sp-float 13s ease-in-out infinite;
+}
+
+@keyframes sp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.seal-spin {
+  animation: sp-spin 44s linear infinite;
+}
+
+@keyframes sp-draw {
+  from {
+    stroke-dashoffset: var(--dash, 400);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sp-sweep {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  55% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  56% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .float-slow,
+  .float-slower,
+  .seal-spin {
+    animation: none !important;
+  }
+}
